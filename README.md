@@ -1,12 +1,12 @@
-# Medical Image Registration Scripts
+# 医学图像配准脚本
 
 用于多期相 CT DICOM 序列的刚性配准、共同有效区域裁剪，并导出 nnU-Net 多通道输入格式。
 
 ## 功能
 
-- 读取两个 DICOM series：`fixed` 和 `moving`
-- 使用 Mattes Mutual Information 做 3D 刚性配准
-- 将 `moving` 重采样到 `fixed` 空间
+- 读取两个 DICOM 序列：基准序列和待配准序列
+- 使用 Mattes 互信息做三维刚性配准
+- 将待配准序列重采样到基准序列空间
 - 计算两个期相的共同身体有效区域
 - 保存为 nnU-Net `imagesTr` 双通道格式
 
@@ -24,9 +24,9 @@ pip install -r requirements.txt
 
 ```bash
 python scripts/dicom_rigid_registration_nnunet.py \
-  --fixed-dir /path/to/fixed_series \
-  --moving-dir /path/to/moving_series \
-  --output-dir /path/to/registration_output \
+  --fixed-dir /路径/基准序列 \
+  --moving-dir /路径/待配准序列 \
+  --output-dir /路径/输出目录 \
   --case-id case_001
 ```
 
@@ -63,7 +63,7 @@ imagesTr/case_001_0000.nii.gz
 imagesTr/case_001_0001.nii.gz
 ```
 
-用 overlay 检查配准结果是否合理。
+用叠加显示检查配准结果是否合理。
 
 ## 说明
 
